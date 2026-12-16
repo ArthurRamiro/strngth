@@ -49,15 +49,16 @@ function resolverPerna(quadril, tornozelo, l1, l2, lado) {
 
 // Recebe uma pose (ângulos e posições) e devolve onde fica cada articulação.
 export function calcularPose(pose) {
-  const escala = { coxa: 1, canela: 1, pe: 1, ...pose.escala }
-  const l1 = MEDIDAS.coxa * escala.coxa
-  const l2 = MEDIDAS.canela * escala.canela
-
   const ombro = mover(pose.quadril, pose.tronco, MEDIDAS.tronco)
   const pescoco = mover(ombro, pose.cabeca ?? pose.tronco, MEDIDAS.pescoco)
   const cabeca = mover(ombro, pose.cabeca ?? pose.tronco, MEDIDAS.pescoco + MEDIDAS.cabeca)
 
   function perna(lado) {
+    // escala: encurta a perna quando ela aponta para quem está olhando (efeito de perspectiva)
+    const escala = { coxa: 1, canela: 1, pe: 1, ...pose.escala, ...pose[`escala${lado}`] }
+    const l1 = MEDIDAS.coxa * escala.coxa
+    const l2 = MEDIDAS.canela * escala.canela
+
     const origem = somar(pose.quadril, pose[`offset${lado}`] ?? [0, 0])
     let coxa = pose[`coxa${lado}`]
     let canela = pose[`canela${lado}`]
@@ -76,9 +77,10 @@ export function calcularPose(pose) {
   }
 
   function braco(lado) {
-    const cotovelo = mover(ombro, pose[`braco${lado}`], MEDIDAS.braco)
+    const origem = somar(ombro, pose[`offsetOmbro${lado}`] ?? [0, 0])
+    const cotovelo = mover(origem, pose[`braco${lado}`], MEDIDAS.braco)
     const mao = mover(cotovelo, pose[`antebraco${lado}`], MEDIDAS.antebraco)
-    return { cotovelo, mao }
+    return { ombro: origem, cotovelo, mao }
   }
 
   return {

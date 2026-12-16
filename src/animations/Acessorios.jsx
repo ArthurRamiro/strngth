@@ -12,6 +12,15 @@ export function Colchonete({ x1, x2, chao }) {
   )
 }
 
+export function Degrau({ x, largura, altura, chao }) {
+  return (
+    <g>
+      <rect x={x} y={chao - altura} width={largura} height={altura} rx={2} fill="#242428" stroke="#4a4a52" strokeWidth={1} />
+      <line x1={x + 1} y1={chao - altura} x2={x + largura - 1} y2={chao - altura} stroke="#8a8a94" strokeWidth={1.5} />
+    </g>
+  )
+}
+
 export function Parede({ x, topo, chao }) {
   const id = `listras-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
@@ -76,8 +85,13 @@ export function Miniband({ a, b, anguloA, anguloB, cor, tensao }) {
       [centro[0] - px, centro[1] - py],
     ]
   }
+  const distancia = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1])
   const [a1, a2] = pontas(a, anguloA)
-  const [b1, b2] = pontas(b, anguloB)
+  const [p1, p2] = pontas(b, anguloB)
+
+  // Liga cada ponta do anel à ponta mais próxima do outro anel (para a faixa não cruzar)
+  const cruzaria = distancia(a1, p1) + distancia(a2, p2) > distancia(a1, p2) + distancia(a2, p1)
+  const [b1, b2] = cruzaria ? [p2, p1] : [p1, p2]
   const opacidade = 0.8 + 0.2 * tensao
 
   return (

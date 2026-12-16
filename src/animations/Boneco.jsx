@@ -61,20 +61,21 @@ function MusculosPerna({ perna, tronco, lado, ativos, ladoAtivo, esforco, posMus
   })
 
   const { quadril, joelho } = perna
+  const posicoes = posMusculos?.[lado] ?? posMusculos
   const direcaoTronco = [Math.cos(rad(tronco)), Math.sin(rad(tronco))]
   const frenteTronco = [-direcaoTronco[1], direcaoTronco[0]]
   const comprimentoCoxa = Math.hypot(joelho[0] - quadril[0], joelho[1] - quadril[1]) || 1
   const direcaoCoxa = [(joelho[0] - quadril[0]) / comprimentoCoxa, (joelho[1] - quadril[1]) / comprimentoCoxa]
 
-  const gluteoMaximo = posMusculos?.['gluteo-maximo']
-    ? somar(quadril, posMusculos['gluteo-maximo'])
+  const gluteoMaximo = posicoes?.['gluteo-maximo']
+    ? somar(quadril, posicoes['gluteo-maximo'])
     : [
         quadril[0] - frenteTronco[0] * 6 + direcaoCoxa[0] * 3,
         quadril[1] - frenteTronco[1] * 6 + direcaoCoxa[1] * 3,
       ]
 
-  const gluteoMedio = posMusculos?.['gluteo-medio']
-    ? somar(quadril, posMusculos['gluteo-medio'])
+  const gluteoMedio = posicoes?.['gluteo-medio']
+    ? somar(quadril, posicoes['gluteo-medio'])
     : [
         quadril[0] + direcaoTronco[0] * 8 - frenteTronco[0] * 3,
         quadril[1] + direcaoTronco[1] * 8 - frenteTronco[1] * 3,
@@ -100,11 +101,11 @@ function Perna({ perna, cores }) {
   )
 }
 
-function Braco({ ombro, braco, cores }) {
+function Braco({ braco, cores }) {
   return (
     <>
       <Membro a={braco.cotovelo} b={braco.mao} largura={7} cores={cores} />
-      <Membro a={ombro} b={braco.cotovelo} largura={8} cores={cores} />
+      <Membro a={braco.ombro} b={braco.cotovelo} largura={8} cores={cores} />
     </>
   )
 }
@@ -116,7 +117,7 @@ export default function Boneco({ esqueleto, ativos, ladoAtivo = 'ambos', esforco
   return (
     <g>
       {/* lado de trás (mais escuro) */}
-      <Braco ombro={ombro} braco={esqueleto.bracoT} cores={CORES.longe} />
+      <Braco braco={esqueleto.bracoT} cores={CORES.longe} />
       <Perna perna={esqueleto.pernaT} cores={CORES.longe} />
       <MusculosPerna perna={esqueleto.pernaT} lado="T" {...comum} />
 
@@ -128,7 +129,7 @@ export default function Boneco({ esqueleto, ativos, ladoAtivo = 'ambos', esforco
       {/* lado da frente */}
       <Perna perna={esqueleto.pernaF} cores={CORES.perto} />
       <MusculosPerna perna={esqueleto.pernaF} lado="F" {...comum} />
-      <Braco ombro={ombro} braco={esqueleto.bracoF} cores={CORES.perto} />
+      <Braco braco={esqueleto.bracoF} cores={CORES.perto} />
     </g>
   )
 }

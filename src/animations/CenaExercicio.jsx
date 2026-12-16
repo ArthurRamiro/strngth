@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { calcularPose, pontoEntre } from './esqueleto'
 import { quadroNoTempo } from './interpolar'
 import Boneco from './Boneco'
-import { Chao, Colchonete, ContatoParede, Miniband, Parede, Toalha } from './Acessorios'
+import { Chao, Colchonete, ContatoParede, Degrau, Miniband, Parede, Toalha } from './Acessorios'
 
 const COR_MINIBAND_PADRAO = '#ffd23f'
 
@@ -28,6 +28,7 @@ export default function CenaExercicio({ roteiro, musculos, progresso, nome, corM
       {cenario.parede && <Parede x={cenario.parede.x} topo={cenario.parede.topo} chao={cenario.chao} />}
       <Chao y={cenario.chao} />
       {cenario.colchonete && <Colchonete {...cenario.colchonete} chao={cenario.chao} />}
+            {cenario.degrau && <Degrau {...cenario.degrau} chao={cenario.chao} />}
 
       <Boneco
         esqueleto={esqueleto}
