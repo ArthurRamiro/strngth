@@ -4,8 +4,6 @@
 
 🔗 **Acesse:** [arthurramiro.github.io/strngth](https://arthurramiro.github.io/strngth/) · funciona no celular, pode ser instalado na tela inicial e abre sem internet.
 
-![Telas do STRNGTH](docs/telas.png)
-
 ## Sobre o projeto
 
 Criei o STRNGTH para organizar treinos de fortalecimento em casa. Ele mostra **exatamente** como fazer cada exercício: onde colocar a miniband, onde fica a toalha, quando encostar na parede e qual músculo está trabalhando. Em vez de usar vídeos de terceiros, desenhei as animações do zero, em código.
