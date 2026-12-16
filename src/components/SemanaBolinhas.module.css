@@ -1,0 +1,40 @@
+.semana {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.letra {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cor-texto-3);
+}
+
+.hoje .letra {
+  color: var(--cor-texto);
+}
+
+.bolinha {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--cor-superficie-2);
+  border-radius: 50%;
+}
+
+.feito {
+  color: var(--cor-sobre-destaque);
+  background: var(--cor-destaque);
+}
+
+.bolinhaHoje {
+  background: transparent;
+  border: 2px solid var(--cor-destaque);
+}

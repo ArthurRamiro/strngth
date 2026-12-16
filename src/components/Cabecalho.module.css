@@ -1,0 +1,63 @@
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--fonte-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.ponto {
+  color: var(--cor-destaque);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cor-destaque);
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+}
+
+.saudacao {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--cor-texto-2);
+}
+
+.titulo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  font-family: var(--fonte-display);
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.contorno {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cor-texto);
+}
+
+.destaque {
+  color: var(--cor-destaque);
+}
