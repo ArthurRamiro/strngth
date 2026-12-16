@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { prepararSom, tocarAlerta } from '../utils/som'
 
 // Contagem regressiva em segundos.
 // Guarda a hora em que vai terminar (e não só "quantos segundos faltam"),
@@ -27,6 +28,7 @@ export function useCronometro(totalSegundos, { comecarRodando = false, aoTermina
       if (faltam === 0) {
         setRodando(false)
         navigator.vibrate?.([200, 100, 200])
+        tocarAlerta()
         aoTerminarRef.current?.()
       }
     }, 200)
@@ -35,6 +37,7 @@ export function useCronometro(totalSegundos, { comecarRodando = false, aoTermina
   }, [rodando])
 
   function iniciar() {
+    prepararSom()
     if (restante === 0) {
       setRestante(totalSegundos)
       restanteRef.current = totalSegundos

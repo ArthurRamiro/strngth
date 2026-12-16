@@ -7,6 +7,8 @@ import { nomesEquipamentos, nomesMusculos, nomesPosicaoMiniband } from '../data/
 import { buscarIntensidade } from '../data/minibands'
 import AnimacaoExercicio from '../animations/AnimacaoExercicio'
 import Cronometro from '../components/Cronometro'
+import { useTelaLigada } from '../hooks/useTelaLigada'
+import { prepararSom } from '../utils/som'
 import styles from './Exercicio.module.css'
 
 // Monta a sequência do exercício: cada série, e em cada série cada perna (se for "por lado")
@@ -36,11 +38,13 @@ function TelaExercicio({ exercicio, fase }) {
   const etapaAtual = etapas[Math.min(feitas, etapas.length - 1)]
   const temCronometroDeSegurar = exercicio.segurarSegundos >= 5
 
+  useTelaLigada()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
   function concluirEtapa() {
+    prepararSom()
     const novasFeitas = feitas + 1
     setFeitas(novasFeitas)
     
