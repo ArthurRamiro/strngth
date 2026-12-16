@@ -10,14 +10,14 @@ export const fases = [
   {
     id: 2,
     nome: 'Fase 2',
-    descricao: 'Semanas 3 a 6 — só se a Fase 1 estiver tranquila',
+    descricao: 'Semanas 3 a 6 — continue 4 exercícios da Fase 1 e acrescente 3 novos',
   },
 ]
 
 export const exercicios = [
   {
     id: 'contracao-quadriceps',
-    fase: 1,
+    fases: [1],
     nome: 'Contração de quadríceps',
     series: 1,
     repeticoes: '10',
@@ -36,7 +36,7 @@ export const exercicios = [
   },
   {
     id: 'elevacao-perna-estendida',
-    fase: 1,
+    fases: [1],
     nome: 'Elevação de perna estendida',
     series: 3,
     repeticoes: '10 a 12',
@@ -55,7 +55,7 @@ export const exercicios = [
   },
   {
     id: 'ostra',
-    fase: 1,
+    fases: [1, 2],
     nome: 'Ostra com miniband',
     series: 3,
     repeticoes: '12 a 15',
@@ -74,7 +74,7 @@ export const exercicios = [
   },
   {
     id: 'abducao-lateral',
-    fase: 1,
+    fases: [1, 2],
     nome: 'Abdução de quadril deitado de lado',
     series: 3,
     repeticoes: '10 a 12',
@@ -94,7 +94,7 @@ export const exercicios = [
   },
   {
     id: 'ponte',
-    fase: 1,
+    fases: [1, 2],
     nome: 'Ponte de glúteo com miniband',
     series: 3,
     repeticoes: '12',
@@ -113,7 +113,7 @@ export const exercicios = [
   },
   {
     id: 'isometria-parede',
-    fase: 1,
+    fases: [1],
     nome: 'Isometria na parede (cadeirinha alta)',
     series: 4,
     repeticoes: null,
@@ -132,7 +132,7 @@ export const exercicios = [
   },
   {
     id: 'caminhada-lateral',
-    fase: 1,
+    fases: [1, 2],
     nome: 'Caminhada lateral com miniband',
     series: 3,
     repeticoes: '10 passos para cada lado',
@@ -151,7 +151,7 @@ export const exercicios = [
   },
   {
     id: 'ponte-unilateral',
-    fase: 2,
+    fases: [2],
     nome: 'Ponte unilateral',
     series: 3,
     repeticoes: '8 a 10',
@@ -170,7 +170,7 @@ export const exercicios = [
   },
   {
     id: 'mini-agachamento',
-    fase: 2,
+    fases: [2],
     nome: 'Mini agachamento com miniband',
     series: 3,
     repeticoes: '10 a 12',
@@ -189,7 +189,7 @@ export const exercicios = [
   },
   {
     id: 'subida-degrau',
-    fase: 2,
+    fases: [2],
     nome: 'Subida no degrau baixo',
     series: 3,
     repeticoes: '8 a 10',

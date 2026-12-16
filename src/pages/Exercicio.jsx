@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { Check, ChevronLeft } from 'lucide-react'
 import { exercicios } from '../data/exercicios'
 import { useDados } from '../context/dados'
@@ -19,7 +19,7 @@ function montarEtapas(exercicio) {
   return etapas
 }
 
-function TelaExercicio({ exercicio }) {
+function TelaExercicio({ exercicio, fase }) {
   const navegar = useNavigate()
   const { dados, registrarExercicio } = useDados()
   const miniband = buscarIntensidade(dados.preferencias.intensidadeMiniband)
@@ -27,7 +27,7 @@ function TelaExercicio({ exercicio }) {
   const [feitas, setFeitas] = useState(0)
   const [descansando, setDescansando] = useState(false)
 
-  const daFase = exercicios.filter((e) => e.fase === exercicio.fase)
+  const daFase = exercicios.filter((e) => e.fases.includes(fase))
   const posicao = daFase.findIndex((e) => e.id === exercicio.id)
   const proximo = daFase[posicao + 1]
 
@@ -55,8 +55,8 @@ function TelaExercicio({ exercicio }) {
   function acaoPrincipal() {
     if (descansando) return setDescansando(false)
     if (!terminou) return concluirEtapa()
-    if (proximo) return navegar(`/exercicio/${proximo.id}`)
-    navegar(`/concluido/${exercicio.fase}`)
+    if (proximo) return navegar(`/exercicio/${proximo.id}?fase=${fase}`)
+    navegar(`/concluido/${fase}`)
   }
 
   let textoBotao = 'Concluir série'
@@ -207,6 +207,7 @@ function TelaExercicio({ exercicio }) {
 
 export default function Exercicio() {
   const { id } = useParams()
+  const [parametros] = useSearchParams()
   const navegar = useNavigate()
   const exercicio = exercicios.find((e) => e.id === id)
 
@@ -219,6 +220,9 @@ export default function Exercicio() {
     )
   }
 
-  // key={id}: ao trocar de exercício, a tela começa do zero (séries e cronômetro zerados)
-  return <TelaExercicio key={id} exercicio={exercicio} />
+  // A fase vem do endereço (?fase=2). Se não vier, usa a primeira fase do exercício.
+  const fase = Number(parametros.get('fase')) || exercicio.fases[0]
+
+  // key: ao trocar de exercício, a tela começa do zero (séries e cronômetro zerados)
+  return <TelaExercicio key={`${id}-${fase}`} exercicio={exercicio} fase={fase} />
 }

@@ -16,7 +16,7 @@ export default function Inicio() {
   const navegar = useNavigate()
   const [faseAtual, setFaseAtual] = useState(1)
   const fase = fases.find((f) => f.id === faseAtual)
-  const lista = exercicios.filter((e) => e.fase === faseAtual)
+  const lista = exercicios.filter((e) => e.fases.includes(faseAtual))
 
   const { dados, registrarDorDiaSeguinte } = useDados()
   const hoje = hojeISO()
@@ -48,7 +48,7 @@ export default function Inicio() {
         minutos={estimarMinutos(lista)}
         feitosSemana={diasFeitos.length}
         metaSemanal={metaSemanal}
-        aoComecar={() => navegar(`/exercicio/${lista[0].id}`)}
+        aoComecar={() => navegar(`/exercicio/${lista[0].id}?fase=${faseAtual}`)}
       />
 
       <SemanaBolinhas diasFeitos={diasFeitos} />
@@ -72,7 +72,7 @@ export default function Inicio() {
                 exercicio={exercicio}
                 numero={i + 1}
                 feito={feitosHoje.includes(exercicio.id)}
-                aoAbrir={() => navegar(`/exercicio/${exercicio.id}`)}
+                aoAbrir={() => navegar(`/exercicio/${exercicio.id}?fase=${faseAtual}`)}
               />
             </li>
           ))}
