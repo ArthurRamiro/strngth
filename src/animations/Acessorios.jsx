@@ -28,14 +28,27 @@ export function Parede({ x, topo, chao }) {
   )
 }
 
-// Faixa verde mostrando onde o corpo encosta na parede
+// Marca de contato: a parede "acende" onde as costas encostam,
+// com dois pontos verdes nos lugares exatos do contato
 export function ContatoParede({ x, de, ate, intensidade }) {
+  const pontos = [de + 10, ate - 6]
   return (
-    <line
-      x1={x + 0.5} y1={de} x2={x + 0.5} y2={ate}
-      stroke={VERDE} strokeWidth={3} strokeLinecap="round"
-      strokeOpacity={0.35 + 0.65 * intensidade}
-    />
+    <g>
+      <rect
+        x={x - 6} y={de} width={6} height={ate - de} rx={2}
+        fill={VERDE} fillOpacity={0.12 + 0.28 * intensidade}
+      />
+      {pontos.map((y) => (
+        <g key={y}>
+          <circle
+            cx={x} cy={y} r={3 + 3 * intensidade}
+            fill="none" stroke={VERDE} strokeWidth={1}
+            strokeOpacity={0.6 * (1 - intensidade * 0.5)}
+          />
+          <circle cx={x} cy={y} r={2.2} fill={VERDE} fillOpacity={0.5 + 0.5 * intensidade} />
+        </g>
+      ))}
+    </g>
   )
 }
 
