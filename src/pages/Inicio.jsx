@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import { fases, exercicios } from '../data/exercicios'
 import { estimarMinutos } from '../utils/treino'
 import Cabecalho from '../components/Cabecalho'
@@ -9,6 +10,7 @@ import CartaoExercicio from '../components/CartaoExercicio'
 import styles from './Inicio.module.css'
 
 export default function Inicio() {
+  const navegar = useNavigate()
   const [faseAtual, setFaseAtual] = useState(1)
   const fase = fases.find((f) => f.id === faseAtual)
   const lista = exercicios.filter((e) => e.fase === faseAtual)
@@ -26,6 +28,7 @@ export default function Inicio() {
         minutos={estimarMinutos(lista)}
         feitosSemana={diasFeitos.length}
         metaSemanal={metaSemanal}
+        aoComecar={() => navegar(`/exercicio/${lista[0].id}`)}
       />
 
       <SemanaBolinhas diasFeitos={diasFeitos} />
@@ -38,7 +41,11 @@ export default function Inicio() {
         <ul key={faseAtual} className={styles.lista}>
           {lista.map((exercicio, i) => (
             <li key={exercicio.id} style={{ animationDelay: `${i * 50}ms` }}>
-              <CartaoExercicio exercicio={exercicio} numero={i + 1} />
+                <CartaoExercicio
+                exercicio={exercicio}
+                numero={i + 1}
+                aoAbrir={() => navegar(`/exercicio/${exercicio.id}`)}
+              />
             </li>
           ))}
         </ul>

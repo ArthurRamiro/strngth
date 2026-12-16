@@ -12,3 +12,8 @@ export const nomesEquipamentos = {
   parede: 'Parede',
   degrau: 'Degrau',
 }
+
+export const nomesPosicaoMiniband = {
+  'acima-joelhos': 'acima dos joelhos',
+  tornozelos: 'nos tornozelos',
+}
