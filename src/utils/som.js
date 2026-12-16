@@ -20,17 +20,35 @@ export function tocarAlerta() {
   if (!contexto) return
   const inicio = contexto.currentTime
 
-  // Três bipes curtos
-  for (const atraso of [0, 0.22, 0.44]) {
+  // Compressor: deixa o som alto sem distorcer no alto-falante do celular
+  const compressor = contexto.createDynamicsCompressor()
+  compressor.threshold.value = -10
+  compressor.ratio.value = 12
+  compressor.connect(contexto.destination)
+
+  // Três bipes curtos e um longo no final:
+  const bipes = [
+    { atraso: 0, duracao: 0.15 },
+    { atraso: 0.3, duracao: 0.15 },
+    { atraso: 0.6, duracao: 0.15 },
+    { atraso: 0.9, duracao: 0.5 },
+  ]
+
+  for (const { atraso, duracao } of bipes) {
     const oscilador = contexto.createOscillator()
     const volume = contexto.createGain()
-    oscilador.type = 'sine'
-    oscilador.frequency.value = 880
-    volume.gain.setValueAtTime(0, inicio + atraso)
-    volume.gain.linearRampToValueAtTime(0.35, inicio + atraso + 0.02)
-    volume.gain.linearRampToValueAtTime(0, inicio + atraso + 0.16)
-    oscilador.connect(volume).connect(contexto.destination)
-    oscilador.start(inicio + atraso)
-    oscilador.stop(inicio + atraso + 0.18)
+    const comeco = inicio + atraso
+    const fim = comeco + duracao
+
+    oscilador.type = 'square'
+    oscilador.frequency.value = 1800
+    volume.gain.setValueAtTime(0, comeco)
+    volume.gain.linearRampToValueAtTime(0.8, comeco + 0.01)
+    volume.gain.setValueAtTime(0.8, fim - 0.02)
+    volume.gain.linearRampToValueAtTime(0, fim)
+
+    oscilador.connect(volume).connect(compressor)
+    oscilador.start(comeco)
+    oscilador.stop(fim + 0.01)
   }
 }
