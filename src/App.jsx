@@ -1,15 +1,20 @@
 import { HashRouter, Route, Routes } from 'react-router'
+import DadosProvider from './context/DadosProvider'
 import Inicio from './pages/Inicio'
 import Exercicio from './pages/Exercicio'
+import Conclusao from './pages/Conclusao'
 
 function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/exercicio/:id" element={<Exercicio />} />
-      </Routes>
-    </HashRouter>
+    <DadosProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/exercicio/:id" element={<Exercicio />} />
+          <Route path="/concluido/:fase" element={<Conclusao />} />
+        </Routes>
+      </HashRouter>
+    </DadosProvider>
   )
 }
 

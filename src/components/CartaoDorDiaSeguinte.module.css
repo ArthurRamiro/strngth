@@ -1,0 +1,45 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+}
+
+.alerta {
+  border-color: rgba(255, 90, 78, 0.45);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--cor-destaque);
+  background: rgba(198, 249, 74, 0.12);
+  border-radius: 10px;
+}
+
+.alerta .icone {
+  color: #ff8a80;
+  background: rgba(255, 90, 78, 0.14);
+}
+
+.titulo {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.texto {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cor-texto-2);
+}

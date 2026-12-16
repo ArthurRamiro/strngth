@@ -1,0 +1,61 @@
+.escala {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.leve {
+  --cor-faixa: var(--cor-destaque);
+}
+
+.media {
+  --cor-faixa: #ffb547;
+}
+
+.forte {
+  --cor-faixa: #ff5a4e;
+}
+
+.numero {
+  aspect-ratio: 1;
+  font-family: var(--fonte-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cor-faixa);
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.numero:active {
+  transform: scale(0.92);
+}
+
+.escolhido {
+  color: #111;
+  background: var(--cor-faixa);
+  border-color: var(--cor-faixa);
+}
+
+.extremos {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--cor-texto-3);
+}
+
+.aviso {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cor-faixa);
+  background: var(--cor-superficie-2);
+  border-radius: var(--raio-p);
+}

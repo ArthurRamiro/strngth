@@ -1,16 +1,21 @@
-import { ChevronRight } from 'lucide-react'
+import { Check, ChevronRight } from 'lucide-react'
 import { nomesMusculos } from '../data/rotulos'
 import { textoVolume } from '../utils/treino'
 import AnimacaoExercicio from '../animations/AnimacaoExercicio'
 import styles from './CartaoExercicio.module.css'
 
-export default function CartaoExercicio({ exercicio, numero, aoAbrir }) {
+export default function CartaoExercicio({ exercicio, numero, feito, aoAbrir }) {
   return (
     <button className={styles.cartao} onClick={aoAbrir}>
       {/* No Passo 4 este quadrado vai mostrar a miniatura do boneco animado */}
       <span className={styles.miniatura}>
         <AnimacaoExercicio exercicio={exercicio} />
         <span className={styles.numero}>{String(numero).padStart(2, '0')}</span>
+                {feito && (
+          <span className={styles.feito} aria-label="Feito hoje">
+            <Check size={14} strokeWidth={3} />
+          </span>
+        )}
       </span>
 
       <span className={styles.conteudo}>

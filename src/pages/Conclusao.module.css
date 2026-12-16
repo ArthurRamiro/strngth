@@ -1,0 +1,83 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 48px) 20px calc(env(safe-area-inset-bottom) + 110px);
+  text-align: center;
+}
+
+.trofeu {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  color: var(--cor-sobre-destaque);
+  background: var(--cor-destaque);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px rgba(198, 249, 74, 0.12);
+}
+
+.titulo {
+  margin-top: 8px;
+  font-family: var(--fonte-display);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.resumo {
+  font-size: 15px;
+  color: var(--cor-texto-2);
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 20px;
+  text-align: left;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+}
+
+.pergunta {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.erro {
+  font-size: 13px;
+  color: #ff8a80;
+}
+
+.dica {
+  font-size: 13px;
+  color: var(--cor-texto-3);
+}
+
+.rodape {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 20px calc(env(safe-area-inset-bottom) + 16px);
+  background: linear-gradient(to top, var(--cor-fundo) 60%, transparent);
+}
+
+.botao {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: 58px;
+  margin: 0 auto;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cor-sobre-destaque);
+  background: var(--cor-destaque);
+  border-radius: 999px;
+}

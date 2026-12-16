@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { Check, ChevronLeft } from 'lucide-react'
 import { exercicios } from '../data/exercicios'
+import { useDados } from '../context/dados'
 import { nomesEquipamentos, nomesMusculos, nomesPosicaoMiniband } from '../data/rotulos'
 import AnimacaoExercicio from '../animations/AnimacaoExercicio'
 import Cronometro from '../components/Cronometro'
@@ -19,6 +20,7 @@ function montarEtapas(exercicio) {
 
 function TelaExercicio({ exercicio }) {
   const navegar = useNavigate()
+  const { registrarExercicio } = useDados()
   const [feitas, setFeitas] = useState(0)
   const [descansando, setDescansando] = useState(false)
 
@@ -38,6 +40,9 @@ function TelaExercicio({ exercicio }) {
   function concluirEtapa() {
     const novasFeitas = feitas + 1
     setFeitas(novasFeitas)
+    
+    // Terminou todas as séries: salva no histórico de hoje
+    if (novasFeitas === etapas.length) registrarExercicio(exercicio.id)
 
     // Descansa só quando a próxima etapa é uma série nova (entre uma perna e outra não tem descanso)
     const proximaEtapa = etapas[novasFeitas]
@@ -48,7 +53,7 @@ function TelaExercicio({ exercicio }) {
     if (descansando) return setDescansando(false)
     if (!terminou) return concluirEtapa()
     if (proximo) return navegar(`/exercicio/${proximo.id}`)
-    navegar('/')
+    navegar(`/concluido/${exercicio.fase}`)
   }
 
   let textoBotao = 'Concluir série'
