@@ -83,6 +83,7 @@ export const exercicios = [
     descansoSegundos: 60,
     equipamentos: ['miniband', 'colchonete'],
     posicaoMiniband: 'tornozelos',
+    minibandOpcional: true,
     musculos: ['gluteo-medio'],
     passos: [
       'Deite de lado, com a perna de baixo dobrada e a de cima esticada, alinhada com o corpo.',

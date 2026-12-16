@@ -4,6 +4,7 @@ import { Check, ChevronLeft } from 'lucide-react'
 import { exercicios } from '../data/exercicios'
 import { useDados } from '../context/dados'
 import { nomesEquipamentos, nomesMusculos, nomesPosicaoMiniband } from '../data/rotulos'
+import { buscarIntensidade } from '../data/minibands'
 import AnimacaoExercicio from '../animations/AnimacaoExercicio'
 import Cronometro from '../components/Cronometro'
 import styles from './Exercicio.module.css'
@@ -20,7 +21,9 @@ function montarEtapas(exercicio) {
 
 function TelaExercicio({ exercicio }) {
   const navegar = useNavigate()
-  const { registrarExercicio } = useDados()
+  const { dados, registrarExercicio } = useDados()
+  const miniband = buscarIntensidade(dados.preferencias.intensidadeMiniband)
+  const minibandDesligada = exercicio.minibandOpcional && !dados.preferencias.minibandNaAbducao
   const [feitas, setFeitas] = useState(0)
   const [descansando, setDescansando] = useState(false)
 
@@ -88,13 +91,32 @@ function TelaExercicio({ exercicio }) {
         <AnimacaoExercicio exercicio={exercicio} />
       </div>
 
-      <div className={styles.equipamentos}>
-        {exercicio.equipamentos.map((item) => (
-          <span key={item} className={`${styles.etiqueta} ${item === 'miniband' ? styles.etiquetaMiniband : ''}`}>
-            {nomesEquipamentos[item]}
-            {item === 'miniband' && exercicio.posicaoMiniband && ` ${nomesPosicaoMiniband[exercicio.posicaoMiniband]}`}
-          </span>
-        ))}
+            <div className={styles.equipamentos}>
+        {exercicio.equipamentos.map((item) => {
+          if (item !== 'miniband') {
+            return (
+              <span key={item} className={styles.etiqueta}>
+                {nomesEquipamentos[item]}
+              </span>
+            )
+          }
+
+          const onde = nomesPosicaoMiniband[exercicio.posicaoMiniband] ?? ''
+          if (minibandDesligada) {
+            return (
+              <span key={item} className={styles.etiqueta}>
+                Miniband {onde} · quando ficar fácil
+              </span>
+            )
+          }
+
+          return (
+            <span key={item} className={`${styles.etiqueta} ${styles.etiquetaMiniband}`}>
+              <span className={styles.bolinhaCor} style={{ background: miniband.cor }} />
+              Miniband {miniband.nome.toLowerCase()} {onde}
+            </span>
+          )
+        })}
       </div>
 
       <section className={styles.numeros}>
@@ -103,7 +125,9 @@ function TelaExercicio({ exercicio }) {
           <span className={styles.legenda}>séries</span>
         </div>
         <div className={styles.numero}>
-          <span className={styles.valor}>{quantidade}</span>
+          <span className={`${styles.valor} ${String(quantidade).length > 8 ? styles.valorPequeno : ''}`}>
+            {quantidade}
+          </span>
           <span className={styles.legenda}>{exercicio.repeticoes ? 'repetições' : 'segurando'}</span>
         </div>
         <div className={styles.numero}>

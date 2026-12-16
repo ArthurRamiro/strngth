@@ -76,6 +76,10 @@ const abducaoBase = {
 const abducaoEmbaixo = { ...abducaoBase, coxaF: 4, canelaF: 4 }
 const abducaoEmCima = { ...abducaoBase, coxaF: -24, canelaF: -24 }
 
+// Com miniband nos tornozelos: a perna de baixo fica esticada também
+const abducaoMinibandEmbaixo = { ...abducaoEmbaixo, coxaT: 0, canelaT: 0, peT: 90 }
+const abducaoMinibandEmCima = { ...abducaoEmCima, coxaT: 0, canelaT: 0, peT: 90 }
+
 // ---------- Ponte de glúteo (ombros no chão, quadril sobe) ----------
 // O ombro fica parado em (50, 164); o quadril é calculado pelo ângulo do tronco.
 const ponteBase = {
@@ -247,6 +251,21 @@ export const roteiros = {
       { t: 0.45, pose: abducaoEmCima, esforco: 1 },
       { t: 0.9, pose: abducaoEmbaixo, esforco: 0 },
       { t: 1, pose: abducaoEmbaixo, esforco: 0 },
+    ],
+  },
+
+  'abducao-lateral-com-miniband': {
+    duracao: 3600,
+    ladoAtivo: 'F',
+    enquadramento: '-10 100 200 85',
+    posMusculos: { 'gluteo-medio': [-8, -4] },
+    cenario: { chao: CHAO, colchonete: { x1: -10, x2: 190 }, miniband: 'tornozelos' },
+    quadros: [
+      { t: 0, pose: abducaoMinibandEmbaixo, esforco: 0 },
+      { t: 0.38, pose: abducaoMinibandEmCima, esforco: 1 },
+      { t: 0.48, pose: abducaoMinibandEmCima, esforco: 1 },
+      { t: 0.9, pose: abducaoMinibandEmbaixo, esforco: 0 },
+      { t: 1, pose: abducaoMinibandEmbaixo, esforco: 0 },
     ],
   },
 

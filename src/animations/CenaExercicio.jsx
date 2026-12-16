@@ -50,12 +50,22 @@ export default function CenaExercicio({ roteiro, musculos, progresso, nome, corM
           intensidade={esforco}
         />
       )}
-      {cenario.miniband && (
+      {cenario.miniband === true && (
         <Miniband
           a={pontoEntre(pernaT.quadril, pernaT.joelho, 0.8)}
           b={pontoEntre(pernaF.quadril, pernaF.joelho, 0.8)}
           anguloA={pernaT.coxa}
           anguloB={pernaF.coxa}
+          cor={corMiniband}
+          tensao={esforco}
+        />
+      )}
+      {cenario.miniband === 'tornozelos' && (
+        <Miniband
+          a={pontoEntre(pernaT.joelho, pernaT.tornozelo, 0.85)}
+          b={pontoEntre(pernaF.joelho, pernaF.tornozelo, 0.85)}
+          anguloA={pernaT.canela}
+          anguloB={pernaF.canela}
           cor={corMiniband}
           tensao={esforco}
         />
