@@ -15,14 +15,9 @@ export default function Cabecalho() {
         <span className={styles.avatar}>{NOME_USUARIO[0]}</span>
       </div>
 
-      <p className={styles.saudacao}>
-        <Icone size={16} color={cor} />
+            <h1 className={styles.saudacao}>
+        <Icone size={22} color={cor} />
         {texto}, {NOME_USUARIO}
-      </p>
-
-      <h1 className={styles.titulo}>
-        <span className={styles.contorno}>Joelho</span>
-        <span className={styles.destaque}>mais forte</span>
       </h1>
     </header>
   )

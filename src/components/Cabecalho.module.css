@@ -36,28 +36,9 @@
 .saudacao {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 28px;
-  font-size: 15px;
-  color: var(--cor-texto-2);
-}
-
-.titulo {
-  display: flex;
-  flex-direction: column;
-  margin-top: 8px;
-  font-family: var(--fonte-display);
-  font-size: 60px;
-  font-weight: 800;
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-
-.contorno {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--cor-texto);
-}
-
-.destaque {
-  color: var(--cor-destaque);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
