@@ -1,0 +1,33 @@
+.seletor {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+}
+
+.indicador {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  background: var(--cor-texto);
+  border-radius: 999px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.opcao {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cor-texto-2);
+  transition: color 0.25s;
+}
+
+.ativa {
+  color: #000;
+}
