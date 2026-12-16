@@ -1,6 +1,7 @@
-import { ChevronRight, PersonStanding } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { nomesMusculos } from '../data/rotulos'
 import { textoVolume } from '../utils/treino'
+import AnimacaoExercicio from '../animations/AnimacaoExercicio'
 import styles from './CartaoExercicio.module.css'
 
 export default function CartaoExercicio({ exercicio, numero, aoAbrir }) {
@@ -8,7 +9,7 @@ export default function CartaoExercicio({ exercicio, numero, aoAbrir }) {
     <button className={styles.cartao} onClick={aoAbrir}>
       {/* No Passo 4 este quadrado vai mostrar a miniatura do boneco animado */}
       <span className={styles.miniatura}>
-        <PersonStanding size={28} />
+        <AnimacaoExercicio exercicio={exercicio} />
         <span className={styles.numero}>{String(numero).padStart(2, '0')}</span>
       </span>
 

@@ -24,8 +24,10 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 68px;
-  height: 68px;
+  width: 88px;
+  height: 88px;
+  padding: 4px;
+  overflow: hidden;
   color: var(--cor-musculo);
   background: var(--cor-superficie-2);
   border-radius: 16px;
