@@ -4,8 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // O site fica em https://arthurramiro.github.io/treino-joelho/
-  base: '/treino-joelho/',
+  // O site fica em https://arthurramiro.github.io/strngth/
+  base: '/strngth/',
   plugins: [
     react(),
     VitePWA({
